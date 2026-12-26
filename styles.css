@@ -217,6 +217,7 @@
       text-decoration-color: var(--line-strong);
       min-height: 36px;
     }
+    .story-copy .text-link, .lab-card p .text-link { display: inline; font-size: inherit; }
     .text-link:hover { text-decoration-color: var(--ink); }
     .btn {
       display: inline-flex;
@@ -238,7 +239,7 @@
 
     /* Hero */
     .hero {
-      padding: 52px 0 48px;
+      padding: 36px 0;
       display: grid;
       grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
       gap: 48px;
@@ -320,7 +321,7 @@
     .hero-visual {
       justify-self: end;
       width: 100%;
-      max-width: 370px;
+      max-width: 328px;
       display: block;
     }
     .hero-visual figure {
@@ -351,7 +352,8 @@
     .hero-visual:hover figcaption { background: #33312c; }
 
     /* Experience */
-    #experience { margin-top: 0; padding-top: 52px; }
+    #experience { margin-top: 0; padding-top: 36px; }
+    #projects { margin-top: 40px; padding-top: 38px; }
     .career-layout {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.65fr);
@@ -402,14 +404,14 @@
       color: var(--ink-body);
     }
     .career-list {
-      margin: 18px 0 20px;
+      margin: 14px 0 12px;
       border-top: 1px solid var(--line);
     }
     .career-list > div {
       display: grid;
       grid-template-columns: 108px 1fr;
       gap: 14px;
-      padding: 11px 0;
+      padding: 9px 0;
       border-bottom: 1px solid var(--line);
       font-size: 13.5px;
       line-height: 1.7;
@@ -422,7 +424,7 @@
       margin-bottom: 12px;
     }
 
-    /* Timeline strip connecting career -> VEDA -> current research */
+    /* Experience timeline in the working approach section */
     .timeline-strip {
       margin-top: 38px;
       padding-top: 22px;
@@ -1204,12 +1206,13 @@
       display: flex;
       flex-wrap: nowrap;
       align-items: stretch;
-      gap: 6px;
+      gap: 20px;
       overflow-x: auto;
     }
     .flow-step {
       flex: 1 1 0;
-      min-width: 112px;
+      min-width: 0;
+      overflow-wrap: anywhere;
       padding: 8px 9px;
       border: 1px solid var(--line-strong);
       background: var(--card);
@@ -1244,12 +1247,21 @@
     }
     .flow-step.flow-ai .step-owner { color: #364561; }
     .flow-step.flow-team .step-owner { color: var(--subtle); }
-    .flow-arrow {
-      align-self: center;
+    .flow-step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -18px;
       color: var(--subtle);
+      font-weight: 400;
       font-size: 13px;
-      user-select: none;
     }
+    .flow-legend i.lg-plan, .flow-step.flow-plan {
+      background: #eff6f1;
+      border: 1px dotted #50795f;
+    }
+    .flow-step.flow-plan .step-owner { color: #305e43; }
+    .trial-table { margin-top: 20px; }
+
     .flow-note { margin-top: 10px; font-size: 12px; color: var(--subtle); line-height: 1.55; }
     .flow-group + .flow-group { margin-top: 14px; padding-top: 14px; border-top: 1px dashed var(--line-strong); }
     .flow-group-title { font-size: 12px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
@@ -1309,7 +1321,8 @@
       white-space: nowrap;
     }
     .data-table tr:last-child td { border-bottom: 0; }
-    .data-table td.nowrap-cell { white-space: nowrap; }
+    .data-table td { overflow-wrap: anywhere; }
+    .data-table td:first-child { font-weight: 600; min-width: 92px; }
     #modalContent .data-table td:first-child { font-weight: 600; color: var(--ink); }
     .table-caption {
       font-size: 12px;
@@ -1401,7 +1414,7 @@
     #printLabSummary { display: none; }
 
     /* Responsive breakpoints */
-    @media (max-width: 1024px) {
+    @media screen and (max-width: 1024px) {
       .header-inner { padding: 10px 24px; gap: 14px; }
       .desktop-nav { gap: 14px; font-size: 13px; }
       .page-wrap { padding: 0 24px 64px; }
@@ -1413,7 +1426,7 @@
       .timeline-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .awards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
-    @media (max-width: 760px) {
+    @media screen and (max-width: 760px) {
       html { scroll-padding-top: 104px; }
       .header-inner { padding: 6px 16px 2px; justify-content: space-between; }
       .brand { font-size: 19px; min-height: 40px; }
@@ -1444,8 +1457,18 @@
       .hero-meta { font-size: 12.5px; gap: 4px 12px; margin-top: 16px; }
       .hero-actions { margin-top: 18px; }
       .hero-actions .btn { min-height: 44px; padding: 0 15px; font-size: 13.5px; }
-      .hero-visual { margin-top: 24px; max-width: none; }
-      .hero-visual img { aspect-ratio: 4 / 3; object-position: 50% 60%; }
+      .hero-visual { margin-top: 16px; max-width: none; }
+      .hero-visual figure { display: grid; grid-template-columns: min(37%, 160px) 1fr; }
+      .hero-visual img { aspect-ratio: 4/5; }
+      .hero-visual figcaption { position: relative; padding: 14px; }
+      .hero-visual .cap-arrow { position: absolute; right: 12px; bottom: 10px; }
+      .hero-visual .cap-title { font-size: 15px; word-break: keep-all; }
+      .hero-visual .cap-sub { display: block; margin-top: 4px; }
+      #projects { margin-top: 30px; padding-top: 28px; }
+      #experience .career-layout { gap: 20px; }
+      .career-meta h2 { margin-block: 4px; }
+      .career-meta .career-period { margin-top: 4px; }
+
       .section { padding-top: 40px; margin-top: 40px; }
       #experience { padding-top: 34px; }
       .section-head { display: block; margin-bottom: 22px; }
@@ -1479,24 +1502,52 @@
       .media-grid.is-mk2 .clip-card video { aspect-ratio: 3 / 4; max-height: 55svh; }
       .media-grid.is-mk2 .still-card .magnify img, .media-grid.is-cart .still-card .magnify img, .media-grid.is-meter video, .media-grid.is-meter .magnify img { height: auto; max-height: 300px; }
       .media-grid .magnify img { height: auto; max-height: 300px; }
-      .flow-list { flex-wrap: wrap; overflow-x: visible; }
-      .flow-arrow { display: none; }
+      .flow-list { flex-wrap: wrap; overflow-x: visible; gap: 6px; }
+      .flow-step:not(:last-child)::after { display: none; }
+      .flow-step .step-owner { font-size: 11.5px; }
+      .flow-step { font-size: 13px; }
+
       .flow-step { flex: none; width: 100%; }
       .related-link { flex-direction: column; align-items: flex-start; padding: 16px; }
       .proof-info { flex-direction: column; align-items: stretch; }
     }
-    @media (max-width: 480px) {
+    @media screen and (max-width: 600px) {
+      .data-table-wrap { overflow: visible; }
+      .data-table, .data-table tbody, .data-table tr, .data-table td { display: block; width: 100%; }
+      .data-table { border: 0; }
+      .data-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .data-table tr { border: 1px solid var(--line); background: var(--card); }
+      .data-table tr + tr { margin-top: 12px; }
+      .data-table td, .data-table tr:last-child td { padding: 8px 12px; border: 0; font-size: 13.5px; }
+      .data-table td:first-child { background: var(--surface); }
+      .data-table td::before { content: attr(data-label); display: block; font-size: 12px; color: var(--muted); font-weight: 600; }
+    }
+    @media screen and (max-width: 480px) {
       .hero-sublinks .divider { display: none; }
       .hero-sublinks { gap: 2px 14px; }
     }
-    @media (max-width: 380px) {
+    @media screen and (max-width: 380px) {
       .page-wrap { padding-inline: 14px; }
       .mobile-nav { font-size: 11.5px; padding-inline: 8px; }
       .mobile-nav a { padding: 0 4px; }
       .skills-map dl, .awards-grid, .timeline-strip { grid-template-columns: 1fr; }
-      .hero h1 { font-size: 24px; }
-      .btn { width: 100%; }
+      .hero h1 { font-size: clamp(21px, 6.7vw, 24px); }
+      .hero-actions { gap: 7px; }
+      .hero-actions .btn { padding-inline: 9px; font-size: 13px; gap: 5px; }
+      .hero-visual figcaption { padding: 10px; }
+      .hero-visual .cap-title { font-size: 14px; }
+      .hero-visual figcaption .cap-sub { font-size: 11px; }
+      .career-list > div { grid-template-columns: 72px 1fr; }
+    }
+    @media screen and (max-width: 315px) {
       .hero-actions { flex-direction: column; }
+
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -1508,7 +1559,7 @@
     @media print {
       @page { size: A4 portrait; margin: 12mm 13mm; }
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      body { background: #fff !important; color: #1f1e1b !important; font-size: 10.5px !important; line-height: 1.5 !important; }
+      body { background: #fff !important; color: #1f1e1b !important; font-size: 11px !important; line-height: 1.5 !important; }
       .site-header, .site-footer, .skip-link, .no-print, #projectModal, #proof-viewer, #ideas, #contact, .work-cta-bar, .hero-actions, .hero-sublinks, .disclosure { display: none !important; }
       .print-only { display: block !important; }
       .page-wrap { max-width: 100% !important; padding: 0 !important; }
@@ -1516,45 +1567,51 @@
 
       .hero { display: grid !important; grid-template-columns: 1.6fr 0.8fr !important; gap: 18px !important; padding: 0 0 12px !important; }
       .hero h1 { font-size: 22px !important; line-height: 1.25 !important; }
-      .hero-copy { font-size: 10.5px !important; line-height: 1.55 !important; margin-top: 8px !important; }
-      .hero-meta { font-size: 9.5px !important; margin-top: 8px !important; padding: 6px 0 !important; }
-      .print-contact { font-family: var(--font-mono); font-size: 9.5px; color: var(--muted); margin-top: 6px; }
+      .hero-copy { font-size: 11px !important; line-height: 1.55 !important; margin-top: 8px !important; }
+      .hero-meta { font-size: 11px !important; margin-top: 8px !important; padding: 6px 0 !important; }
+      .print-contact { font-family: var(--font-mono); font-size: 11px; color: var(--muted); margin-top: 6px; }
       .hero-visual { max-width: 150px !important; }
-      .hero-visual img { aspect-ratio: 4 / 3 !important; }
-      .hero-visual figcaption { padding: 5px 8px !important; font-size: 9px !important; }
+      .hero-visual img { height: 144px; object-fit: contain; }
+      .hero-visual figcaption { padding: 5px 8px !important; font-size: 11px !important; }
       .hero-visual figcaption .cap-arrow { display: none !important; }
 
       #experience { padding-top: 10px !important; }
       .career-layout { display: grid !important; grid-template-columns: 0.9fr 1.6fr !important; gap: 16px !important; }
       .career-meta h2 { font-size: 17px !important; }
       .career-body h3 { font-size: 13px !important; }
-      .career-body > p, .career-list > div { font-size: 9.5px !important; }
+      .career-body > p, .career-list > div { font-size: 11px !important; }
       .career-list > div { padding: 5px 0 !important; grid-template-columns: 78px 1fr !important; }
-      .timeline-strip { grid-template-columns: repeat(4, 1fr) !important; margin-top: 12px !important; padding-top: 8px !important; gap: 10px !important; }
-      .timeline-item strong { font-size: 9.5px !important; }
-      .timeline-item span, .timeline-item .tl-date { font-size: 8.5px !important; }
+      #about { break-before: page; margin-top: 0 !important; }
+      .timeline-strip { display: none; }
+      #projects .section-head, #lab .section-head, #honors .section-head { margin-bottom: 10px; }
+      .section-head h2 { font-size: 18px; }
+      .section-head > p { font-size: 11px; }
+      .mono-label { font-size: 11px; }
 
       #projects .screen-projects { display: none !important; }
       #projectGrid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
       #projectGrid .project-card { flex-direction: row !important; break-inside: avoid !important; }
       #projectGrid .project-cover { display: none !important; }
       #projectGrid .project-body { padding: 7px 9px !important; gap: 3px !important; }
-      #projectGrid .project-card h3 { font-size: 10.5px !important; }
-      #projectGrid .project-purpose { font-size: 9px !important; line-height: 1.4 !important; }
-      #projectGrid .project-role { font-size: 9px !important; }
+      #projectGrid .project-card h3 { font-size: 12.5px !important; }
+      #projectGrid .project-purpose, #projectGrid .project-context { display: none !important; }
+      #projectGrid .project-role { font-size: 11.5px !important; line-height: 1.4; }
+      #projectGrid .project-meta { margin: 0; font-size: 11px; }
+      #projectGrid .project-body { width: 100%; }
+
       #projectGrid .project-foot { display: none !important; }
 
       .approach-grid { display: grid !important; grid-template-columns: 0.7fr 1.5fr !important; gap: 18px !important; }
       .approach-grid h2 { font-size: 16px !important; }
-      .story-copy { font-size: 9.5px !important; line-height: 1.55 !important; }
+      .story-copy { font-size: 11px !important; line-height: 1.55 !important; }
       .skills-map { margin-top: 12px !important; padding-top: 10px !important; }
       .skills-map dl { grid-template-columns: repeat(3, 1fr) !important; gap: 6px 14px !important; }
-      .skills-map dd a { font-size: 9.5px !important; min-height: 0 !important; text-decoration: none !important; }
+      .skills-map dd a { font-size: 11px !important; min-height: 0 !important; text-decoration: none !important; }
 
       #lab { display: block !important; break-inside: avoid !important; page-break-inside: avoid !important; }
       #lab .lab-grid { display: none !important; }
       #printLabSummary { display: block !important; }
-      #printLabSummary table { width: 100%; border-collapse: collapse; font-size: 9px; border: 1px solid #d6d3ca; }
+      #printLabSummary table { width: 100%; border-collapse: collapse; font-size: 11px; border: 1px solid #d6d3ca; }
       #printLabSummary th, #printLabSummary td { border: 1px solid #d6d3ca; padding: 5px 7px; text-align: left; }
       #printLabSummary td:nth-child(2), #printLabSummary th:nth-child(2) { white-space: nowrap; }
       #printLabSummary th { background: #f2f0ea; font-weight: 700; }
@@ -1563,8 +1620,8 @@
       .edu-card { padding: 8px 11px !important; }
       .awards-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 8px 14px !important; }
       .award-card { padding: 6px 0 !important; break-inside: avoid !important; }
-      .award-card h3 { font-size: 10px !important; }
-      .award-card p { font-size: 8.5px !important; }
+      .award-card h3 { font-size: 11px !important; }
+      .award-card p { font-size: 11px !important; }
 
       #printReports { display: block !important; }
       #printReports > article {
@@ -1575,40 +1632,40 @@
       #printReports > article:last-child { break-after: auto !important; }
       #printReports .case-head { margin-bottom: 10px !important; }
       #printReports .case-head h3 { font-size: 15.5px !important; margin: 4px 0 3px !important; }
-      #printReports .case-aim { font-size: 9.5px !important; line-height: 1.45 !important; }
-      #printReports .case-facts { font-size: 9px !important; margin-top: 6px !important; }
-      #printReports .case-facts > div { padding: 4px 8px !important; grid-template-columns: 76px 1fr !important; line-height: 1.45 !important; }
+      #printReports .case-aim { font-size: 12px !important; line-height: 1.45 !important; }
+      #printReports .case-facts { font-size: 12px !important; margin-top: 6px !important; }
+      #printReports .case-facts > div { padding: 4px 8px !important; grid-template-columns: 90px 1fr !important; line-height: 1.45 !important; }
       #printReports .media-block { margin: 10px 0 !important; }
       #printReports .media-grid { display: grid !important; grid-template-columns: repeat(2, 1fr) !important; gap: 6px !important; }
       #printReports .media-grid img { height: 112px !important; }
-      #printReports .media-grid figcaption { font-size: 8px !important; padding: 3px 5px !important; }
+      #printReports .media-grid figcaption { font-size: 11px !important; padding: 3px 5px !important; }
       #printReports .flow-panel { padding: 7px 9px !important; margin: 7px 0 !important; }
       #printReports .flow-head { margin-bottom: 5px !important; }
       #printReports .flow-group + .flow-group { margin-top: 6px !important; padding-top: 6px !important; }
-      #printReports .flow-group-title { font-size: 8.5px !important; margin-bottom: 4px !important; }
-      #printReports .flow-group-title span { font-size: 7.8px !important; }
-      #printReports .flow-note { margin-top: 4px !important; font-size: 7.6px !important; line-height: 1.35 !important; }
+      #printReports .flow-group-title { font-size: 11px !important; margin-bottom: 4px !important; }
+      #printReports .flow-group-title span { font-size: 11px !important; }
+      #printReports .flow-note { margin-top: 4px !important; font-size: 11px !important; line-height: 1.35 !important; }
       #printReports .flow-list { flex-wrap: nowrap !important; overflow: visible !important; }
-      #printReports .flow-step { padding: 4px 6px !important; font-size: 8.2px !important; min-width: 0 !important; flex: 1 1 0 !important; }
-      #printReports .flow-step .step-owner { font-size: 7.2px !important; margin-bottom: 1px !important; }
-      #printReports .report-section { margin-top: 6px !important; font-size: 8.7px !important; line-height: 1.42 !important; break-inside: avoid !important; }
-      #printReports .report-section h4 { font-size: 9.8px !important; margin-bottom: 2px !important; }
-      #printReports .report-section.ops-box { padding: 6px 8px !important; font-size: 8.4px !important; }
-      #printReports .report-section.limit-box { padding-top: 6px !important; font-size: 8.4px !important; }
-      #printReports .data-table { font-size: 8px !important; line-height: 1.38 !important; }
+      #printReports .flow-step { padding: 4px 6px !important; font-size: 11px !important; min-width: 0 !important; flex: 1 1 0 !important; }
+      #printReports .flow-step .step-owner { font-size: 11px !important; margin-bottom: 1px !important; }
+      #printReports .report-section { margin-top: 6px !important; font-size: 12px !important; line-height: 1.42 !important; break-inside: avoid !important; }
+      #printReports .report-section h4 { font-size: 13px !important; margin-bottom: 2px !important; }
+      #printReports .report-section.ops-box { padding: 6px 8px !important; font-size: 12px !important; }
+      #printReports .report-section.limit-box { padding-top: 6px !important; font-size: 12px !important; }
+      #printReports .data-table { font-size: 11px !important; line-height: 1.38 !important; }
       #printReports .data-table th, #printReports .data-table td { padding: 3px 5px !important; }
-      #printReports .table-caption { font-size: 7.5px !important; margin-top: 3px !important; }
+      #printReports .table-caption { font-size: 11px !important; margin-top: 3px !important; }
       #printReports .tag-row { margin-top: 5px !important; }
-      #printReports .tag-row span { font-size: 7.8px !important; padding: 1px 5px !important; }
-      #printReports #project-bluedot .case-head { margin-bottom: 5px !important; }
-      #printReports #project-bluedot .case-facts > div { padding: 3px 7px !important; line-height: 1.38 !important; }
-      #printReports #project-bluedot .flow-panel { padding: 5px 8px !important; margin: 5px 0 !important; }
-      #printReports #project-bluedot .flow-step { padding: 3px 5px !important; font-size: 8px !important; line-height: 1.3 !important; }
-      #printReports #project-bluedot .flow-group + .flow-group { margin-top: 4px !important; padding-top: 4px !important; }
-      #printReports #project-bluedot .report-section { margin-top: 5px !important; font-size: 8.3px !important; line-height: 1.38 !important; }
-      #printReports #project-bluedot .report-section h4 { font-size: 9.3px !important; margin-bottom: 1.5px !important; }
-      #printReports #project-bluedot .data-table th, #printReports #project-bluedot .data-table td { padding: 2.5px 5px !important; }
-      #printReports #project-bluedot .data-table td:first-child { white-space: nowrap !important; }
-      #printReports #project-bluedot .report-section.ops-box { padding: 4px 7px !important; font-size: 8.1px !important; }
-      #printReports #project-bluedot .report-section.limit-box { padding-top: 4px !important; font-size: 8.1px !important; }
+      #printReports .tag-row span { font-size: 11px !important; padding: 1px 5px !important; }
+      .story-copy p + p { margin-top: 6px; }
+      .skills-map h3 { font-size: 13px; margin-bottom: 8px; }
+      .skills-map dt { font-size: 11px; }
+      .skills-map dl > div { padding-top: 6px; }
+      .edu-card h3 { font-size: 13px; }
+      .edu-card p:not(.mono-label) { font-size: 11px; line-height: 1.4; }
+      .award-card .award-org { font-size: 11px; }
+      #printReports .flow-step { line-height: 1.3; }
+      #printReports .media-block, #printReports .flow-panel, #printReports .case-head { break-inside: avoid; }
+      html, body { overflow: visible !important; }
+
     }

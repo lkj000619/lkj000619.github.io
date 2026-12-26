@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+KR:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=fcab4de515ee">
+  <link rel="stylesheet" href="./styles.css?v=972dbff7f652">
   <noscript>
     <style>
       .noscript-notice { padding: 16px; border: 1px solid #d6d3ca; background: #fcf0be; font-size: 13.5px; margin: 18px 0; }
@@ -67,23 +67,21 @@
         </p>
         <h1 id="home-title">생각한 것을 만들고,<br><span class="highlight">움직이는 순간</span>을 좋아합니다.</h1>
         <div class="hero-copy">
-          <p>생각한 것을 코드로 옮겨 장치가 처음 의도대로 움직였을 때의 기쁨이 커서 임베디드 개발을 좋아합니다. 아이디어를 머릿속에 두기보다 직접 만들고 시험하며, 막히는 지점은 원인이 나올 때까지 따라가는 편입니다.</p>
-          <p>대학에서는 C/C++와 ROS 2로 로봇의 모터·그리퍼 제어와 보드 간 통신을 구현했고, 블루닷에서는 AV1 인코더의 C 모델과 FPGA 출력이 처음 어긋나는 연산을 추적했습니다.</p>
-          <p>앞으로도 하드웨어의 동작 원리와 통신·영상 처리를 깊이 파고들어, 어떤 조건에서도 믿고 쓸 수 있는 장치를 만드는 엔지니어가 되고 싶습니다.</p>
+          <p>C/C++로 장치 제어와 영상 처리 소프트웨어를 개발하는 이광진입니다.</p>
+          <p>조이스틱으로 로봇의 구동부와 그리퍼를 제어했습니다. 블루닷에서는 AV1 인코더의 C 모델과 FPGA 출력을 비교해 처음 차이가 난 연산을 찾았습니다.</p>
         </div>
-        <div class="hero-meta" aria-label="핵심 요약">
-          <span><strong>경력 13개월</strong> · Bluedot</span>
-          <span><strong>학사</strong> · 홍익대 전자전기융합공학과 (2025.02)</span>
-          <span><strong>주력</strong> · C/C++ · Embedded Linux · ROS 2</span>
-        </div>
+        <p class="hero-meta" aria-label="주요 기술과 경력">
+          <strong>C/C++ · Embedded Linux · ROS 2</strong><span>블루닷 1년 1개월</span>
+        </p>
+
         <div class="hero-actions no-print">
           <a href="#projects" class="btn btn-primary">대표 프로젝트 보기 <span aria-hidden="true">↓</span></a>
           <a href="#experience" class="btn btn-secondary">개발 경력 보기 <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-sublinks no-print">
-          <a href="#lab">진행 중인 연구와 실험 ↓</a>
+          <a href="#lab">연구·실험 ↓</a>
           <span class="divider" aria-hidden="true"></span>
-          <a href="mailto:lkj000619@gmail.com">이메일로 연락 ↗</a>
+          <a href="mailto:lkj000619@gmail.com">이메일 ↗</a>
           <span class="divider" aria-hidden="true"></span>
           <a href="https://github.com/lkj000619?tab=repositories" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
@@ -110,64 +108,19 @@
           <p class="mono-label">Work experience</p>
           <h2 id="experience-title">블루닷<span>Bluedot</span></h2>
           <p class="career-role">Video Codec Expert</p>
-          <p>Odyssey · AV1 인코더 칩 설계팀 (직위 Pro)</p>
-          <p class="career-period">2025.02.17 – 2026.03.12 · <span style="white-space:nowrap">1년 1개월</span></p>
+          <p>Odyssey · AV1 인코더 칩 설계팀 · Pro</p>
+          <p class="career-period">2025.02.17 – 2026.03.12</p>
         </div>
         <article class="career-body">
-          <h3>AV1 C 참조 모델 개선과 FPGA 출력 검증을 나눠 수행했습니다.</h3>
-          <p>선임이 제안한 알고리즘 개선과 메모리·10비트 오류를 C 참조 모델에서 수정해 검증했고, 하드웨어팀 설계가 올라간 FPGA 보드에서는 선임의 호스트 프로그램을 실행해 출력 불일치 지점을 추적했습니다. 두 업무의 비교 대상과 본인 범위를 구분했습니다.</p>
+          <h3>같은 영상인데, 왜 출력이 달랐을까?</h3>
           <dl class="career-list">
-            <div>
-              <dt>알고리즘 개선</dt>
-              <dd>보간 필터 선택·RDO 반영과 저해상도 시간축 필터 옵션을 C 코드에 적용해 AWCY(PSNR·SSIM·VMAF)로 비교했고, ROI·타일·오프셋 반올림 오류도 추적·수정했습니다.</dd>
-            </div>
-            <div>
-              <dt>10비트 수정</dt>
-              <dd>중간 기록 크기 이상과 segmentation fault가 난 C 모델 10비트 시험에서 샘플당 바이트 수 기준 할당·기록 크기를 고치고, Valgrind 점검과 재시험 일치를 확인했습니다.</dd>
-            </div>
-            <div>
-              <dt>메모리 정리</dt>
-              <dd>Lookahead 중복 할당을 추적해 구조체와 동적 할당을 정리하고 출력 정합성을 재시험했습니다. 동일 1080p 조건의 <code>htop</code> 관찰 기준 프로세스 메모리가 약 8GB → 약 4GB로 줄었습니다(근사치, 원본 로그 미보관).</dd>
-            </div>
-            <div>
-              <dt>FPGA 검증 지원</dt>
-              <dd>제어 레지스터와 DDR 입출력을 사양서와 대조하고, C <code>trace</code>와 FPGA <code>dump</code>에서 처음 달라진 단계를 찾아 선임·RTL 담당자와 공유했습니다. 간단한 호스트 오류는 보고 후 직접 수정했습니다.</dd>
-            </div>
-            <div>
-              <dt>시험 자동화</dt>
-              <dd>기존 Jenkins 서버에 C 모델 자체 정합성 시험(새 커밋 시 야간 최소 목록·Slack 알림)과 C·FPGA 비트스트림 비교 파이프라인을 별도로 추가했습니다.</dd>
-            </div>
-            <div>
-              <dt>환경 운영</dt>
-              <dd>개발 머신 인계 후 신규 서버의 CentOS → Rocky Linux 전환·설치와 호환성 확인, 사용자 계정·NFS·NIS 관리를 별도로 담당했습니다.</dd>
-            </div>
+            <div><dt>10비트 오류</dt><dd>샘플당 바이트 수에 맞춰 버퍼 할당과 기록 크기를 고쳤습니다. 실패했던 시험을 다시 실행해 참조값과 일치하는지 확인했습니다.</dd></div>
+            <div><dt>FPGA 검증</dt><dd>같은 프레임의 중간 결과를 단계별로 대조해 처음 달라진 연산과 재현 조건을 설계팀에 전달했습니다.</dd></div>
+            <div><dt>시험 자동화</dt><dd>기존 Jenkins 서버에 C 모델 자체 시험과 C·FPGA 비트스트림 비교 시험을 추가했습니다.</dd></div>
           </dl>
-          <a href="#project-bluedot" data-project="bluedot" class="text-link no-print">경력 상세(C 모델 · FPGA · Jenkins · 역할 경계) 보기 ↗</a>
+          <a href="#project-bluedot" data-project="bluedot" class="text-link no-print">오류 추적과 재시험 과정 보기 ↗</a>
         </article>
       </div>
-
-      <ol class="timeline-strip" aria-label="개발 이력 흐름">
-        <li class="timeline-item">
-          <span class="tl-date">2019 – 2024</span>
-          <strong>학부 로봇·장치 제작</strong>
-          <span>꼬꼬 MK1→MK3, 추종 카트, 미르, LED 검사기</span>
-        </li>
-        <li class="timeline-item is-highlight">
-          <span class="tl-date">2025.02 – 2026.03</span>
-          <strong>블루닷 · Video Codec Expert</strong>
-          <span>AV1 C 모델 수정 · FPGA 검증 지원 · Jenkins</span>
-        </li>
-        <li class="timeline-item">
-          <span class="tl-date">2026.03.23 – 09.02</span>
-          <strong>한화비전 VEDA 4기 · 810시간</strong>
-          <span>Linux TCP 개인 과제(06) · 팀 프로젝트(07–09)</span>
-        </li>
-        <li class="timeline-item">
-          <span class="tl-date">2026.09 – 현재</span>
-          <strong>개인 실험·연구</strong>
-          <span>Codex Desk Meter · 드론·HaLow·2D LiDAR</span>
-        </li>
-      </ol>
     </section>
 
     <!-- 3. Projects -->
@@ -177,25 +130,25 @@
           <p class="mono-label">Selected & recent work</p>
           <h2 id="projects-title">프로젝트</h2>
         </div>
-        <p class="no-print">소프트웨어 명령이 실제 하드웨어 동작으로 이어지고, 예상과 다른 출력을 추적한 사례입니다.</p>
+        <p class="no-print">조이스틱의 입력이 모터까지, 센서의 측정값이 PC까지<br class="wide-only"> 어떻게 전달되는지 확인한 작업입니다.</p>
       </div>
 
       <div class="screen-projects no-print">
         <div class="subsection-head" style="margin-top:0">
-          <h3>대표 실물 프로젝트 · 3건</h3>
-          <p>구동·그리퍼 통합, 24채널 계측·전송, 3D 좌표 변환·분사</p>
+          <h3>대표 프로젝트</h3>
+          <p>로봇 제어 · 조도 측정 · 자동 소화</p>
         </div>
         <div id="featuredGrid" class="project-grid"></div>
 
         <div class="subsection-head">
-          <h3>2026년 최신 프로젝트 · 3건</h3>
-          <p>VEDA Linux 개인 과제, 카메라–LiDAR 팀 프로젝트, ESP32-S3 개인 개발</p>
+          <h3>최근 프로젝트</h3>
+          <p>2026 · Linux 장치 제어, 센서 보정과 실물 디스플레이</p>
         </div>
         <div id="recentGrid" class="project-grid"></div>
 
         <details class="disclosure" id="more-projects">
           <summary>
-            <span>이전 프로젝트 4개 보기<span class="sum-hint">2019–2022 · 사람 추종 카트 · 꼬꼬 MK2 · 꼬꼬 MK1 · Verilog 핑퐁</span></span>
+            <span>이전 프로젝트 4건<span class="sum-hint">2019–2022 · 추종 카트 · 꼬꼬 MK2 · 꼬꼬 MK1 · Verilog 핑퐁</span></span>
           </summary>
           <div class="disclosure-content">
             <div id="archiveGrid" class="project-grid archive-grid"></div>
@@ -219,12 +172,11 @@
           <h2 id="about-title">기술과 작업 방식</h2>
         </div>
         <div class="story-copy">
-          <p>입력과 출력을 단계마다 대조하며 원인을 좁힙니다. 블루닷에서는 같은 프레임의 C trace와 FPGA dump가 처음 갈라지는 연산을 찾았고, 로봇에서는 조이스틱 명령이 보드 통신을 거쳐 액추에이터를 실제로 움직이는지 확인했습니다.</p>
-          <p>현장에서 겪은 실패를 다음 설계 조건으로 옮깁니다. <a class="text-link" data-project="koko21" href="#project-koko21">꼬꼬 MK2 ↗</a>의 합선 이후 <a class="text-link" data-project="koko" href="#project-koko">MK3 ↗</a>에서는 구동부와 제어부 전원을 분리하고 퓨즈 박스를 추가했습니다. <a class="text-link" data-project="tcp" href="#project-tcp">Linux TCP 서버 ↗</a>에서는 제어권 회수와 출력 정지 경로를 분리해 설계했습니다.</p>
-          <p>블루닷에서는 AI 답변의 오류를 자주 겪어 참고용으로만 썼습니다. 이후 AI 에이전트에 구현을 맡길 때도 <strong>어떤 동작을 어느 순간에 직접 확인할지</strong> 먼저 정합니다. <a class="text-link" data-project="veda" href="#project-veda">VEDA ↗</a>에서는 단위 시험을 통과한 분석기가 실측에서 틀린 점을 찾아 제외했고, <a class="text-link" data-project="meter" href="#project-meter">Desk Meter ↗</a>에서는 실물 화면의 흰색 점멸을 잡아 수정 결과를 눈으로 확인했습니다.</p>
+          <p>장치가 예상과 다르게 움직이면 입력부터 출력까지 한 단계씩 나눠 봅니다. <a class="text-link" data-project="koko21" href="#project-koko21">꼬꼬 MK2 ↗</a>에서는 모터 통신을 먼저 따로 시험하고 ROS에 연결했습니다. 현장에서 겪은 합선은 <a class="text-link" data-project="koko" href="#project-koko">MK3 전원 설계 ↗</a>를 바꾼 계기였습니다.</p>
+          <p>AI와 일할 때도 제가 직접 확인할 조건을 먼저 정합니다. <a class="text-link" data-project="veda" href="#project-veda">VEDA ↗</a>에서는 단위 시험을 통과한 분석기를 실측값과 대조해 제외했고, <a class="text-link" data-project="meter" href="#project-meter">Desk Meter ↗</a>에서는 화면을 갱신하는 순간을 촬영해 점멸을 확인했습니다.</p>
 
           <details class="disclosure no-print" id="more-story">
-            <summary>첫 연구(2017)부터 로봇 동아리, 세미나, 전시회 참관까지</summary>
+            <summary>첫 연구부터 동아리와 세미나까지</summary>
             <div class="disclosure-content">
               <p>2017년 고등학교 2학년 때 생활의 불편함에서 출발해 <a href="https://github.com/flthtmtlf/2017STEAMRnE_HomeAutomation" target="_blank" rel="noopener noreferrer" class="text-link">홈 자동화 연구 프로젝트 ↗</a>의 아이디어를 제안하고 연구계획서를 썼습니다. 팀장으로 기획·문서·운영을 맡으며, 구현을 담당한 팀원들에게 C와 Arduino를 처음 접했습니다.</p>
               <p>2019–2023년에는 국방로봇경진대회 출전을 목표로 한 동아리 ‘앙치킨’에서 활동했습니다. 제작비가 부족해 다른 대회 상금과 지원금으로 개발비를 마련하며 해마다 대회를 준비했습니다. 초기 Python·C 폴링 구조의 통합 한계를 겪고 Linux와 ROS를 독학해 MK2와 MK3에 적용했습니다.</p>
@@ -235,7 +187,7 @@
       </div>
 
       <aside class="skills-map" aria-labelledby="skills-heading">
-        <h3 id="skills-heading">실제로 사용한 기술과 연결 사례</h3>
+        <h3 id="skills-heading">기술을 적용한 작업</h3>
         <dl>
           <div>
             <dt>C · Valgrind · Jenkins</dt>
@@ -255,14 +207,37 @@
           </div>
           <div>
             <dt>Qt · RTSP · Wireshark</dt>
-            <dd><a data-project="veda" href="#project-veda">관제 화면 설계와 비트레이트 점검 ↗</a></dd>
+            <dd><a data-project="veda" href="#project-veda">관제 화면 설계와 실물 시험 ↗</a></dd>
           </div>
           <div>
-            <dt>Arduino · 깊이 카메라 · Verilog</dt>
-            <dd><a data-project="mir" href="#project-mir">미르 ↗</a> · <a data-project="verilog" href="#project-verilog">핑퐁 보드 ↗</a></dd>
+            <dt>깊이 카메라 · Arduino</dt>
+            <dd><a data-project="mir" href="#project-mir">3D 좌표 변환과 분사 제어 ↗</a></dd>
           </div>
         </dl>
       </aside>
+
+      <ol class="timeline-strip" aria-label="개발 이력 흐름">
+        <li class="timeline-item">
+          <span class="tl-date">2019 – 2024</span>
+          <strong>학부 로봇·장치 제작</strong>
+          <span>꼬꼬 MK1–MK3, 추종 카트, 미르, LED 검사기</span>
+        </li>
+        <li class="timeline-item is-highlight">
+          <span class="tl-date">2025.02 – 2026.03</span>
+          <strong>블루닷 · Video Codec Expert</strong>
+          <span>AV1 C 모델 수정 · FPGA 검증 지원 · Jenkins</span>
+        </li>
+        <li class="timeline-item">
+          <span class="tl-date">2026.03.23 – 09.02</span>
+          <strong>한화비전 VEDA 4기 · 810시간</strong>
+          <span>Linux TCP 장치 제어와 카메라·LiDAR 보정</span>
+        </li>
+        <li class="timeline-item">
+          <span class="tl-date">2026.09 – 현재</span>
+          <strong>개인 실험·연구</strong>
+          <span>Codex Desk Meter · 드론·HaLow·2D LiDAR</span>
+        </li>
+      </ol>
     </section>
 
     <!-- 5. Lab / Ongoing Research -->
@@ -272,58 +247,59 @@
           <p class="mono-label">Research &amp; experiments</p>
           <h2 id="lab-title">진행 중인 연구와 실험</h2>
         </div>
-        <p><time datetime="2026-12-24">2026.12.24</time> 갱신 · 실물 완료 프로젝트와 구분해 가상 시험·실험 진행 상태를 기록합니다.</p>
+        <p><time datetime="2026-12-27">2026.12.27</time> 정리 · 각 항목의 날짜는 시험 또는 설계 기록 기준입니다.</p>
       </div>
 
       <div class="lab-grid">
         <article class="lab-card" id="lab-drone">
           <div class="lab-card-head">
             <p class="mono-label">Robotics · 2026.12.04</p>
-            <span class="status-chip is-virtual">L5 가상 검증 · 실물 비행 전</span>
+            <span class="status-chip is-virtual">가상 시험 · 실물 비행 전</span>
           </div>
-          <h3>어셈블리 드론 (모듈형 비행체)</h3>
-          <p>배터리 외함을 연결 부재로 쓰는 구조를 스케치하고 FreeCAD에서 형상을 검토했습니다. 모델링, 구조·동역학 해석, Isaac Sim 가상 시험은 AI가 수행했습니다.</p>
+          <h3>어셈블리 드론</h3>
+          <p>추진 모듈을 따로 운반하고 현장에서 조립하려면 어떻게 연결해야 할까? 배터리 외함을 연결 부재로 쓰는 구조를 스케치하고 FreeCAD에서 형상을 검토했습니다.</p>
+
           <a class="lab-thumb no-print" data-project="drone" href="#project-drone" aria-label="어셈블리 드론 영상과 설계 상세 열기">
             <img id="dronePreview" src="./assets/yaw_poster.jpg" alt="1세대 M6 가상 회전 시뮬레이션 장면" decoding="async">
             <span>1세대 M6 · 수직축 회전 영상 18초 <span>보기 ▶</span></span>
           </a>
           <dl class="lab-dl">
-            <div><dt>최근 가상 검증</dt><dd>16인치 단일모듈(SBL-16in) G1–G6 L5 가상 검증 완료(12.04). 222솔리드 CAD, 원심 FEA(SF ≥ 2.506), Isaac Sim 35트라이얼 실패 경계 도출, L6 벤치 시험대 BOM 확정.</dd></div>
-            <div><dt>남은 검증</dt><dd>가공 전 힌지 차동 부호 확정, 추진 헤드 단품 고정 시험대 실측, 실물 비행.</dd></div>
+            <div><dt>가상 시험</dt><dd>AI가 모델링과 시뮬레이션을 맡았습니다. 16인치 모듈에서 센서 지연이 자세 회복에 미치는 영향을 살폈습니다.</dd></div>
+            <div><dt>다음 시험</dt><dd>추진부를 시험대에 고정해 하중과 발열, 제어 지연을 측정할 계획입니다.</dd></div>
           </dl>
-          <a class="text-link no-print" data-project="drone" href="#project-drone">가상 비행 영상 2편과 세대별 현황 ↗</a>
+          <a class="text-link no-print" data-project="drone" href="#project-drone">가상 비행 영상 2편과 설계 과정 보기 ↗</a>
         </article>
 
         <article class="lab-card" id="lab-halow">
           <div class="lab-card-head">
             <p class="mono-label">Network · 2026.12.18</p>
-            <span class="status-chip is-virtual">가상 경로 시험 · 실물 RF 전</span>
+            <span class="status-chip is-virtual">가상 전송 시험</span>
           </div>
           <h3 id="idea-halow">멀티 HaLow 병렬 영상 전송</h3>
-          <p>저속 무선 링크 여러 개로 영상 한 편을 나눠 보낼 수 있을지 질문을 세웠습니다. AI가 Docker 가상 경로에서 MPTCP와 합성 프레임 실험을 설계·실행·분석했습니다.</p>
+          <p>여러 개의 저속 무선 링크로 영상 한 편을 나눠 보낼 수 있을지 궁금했습니다. 제가 전송 목표를 정하고 AI가 Docker 가상 경로를 설계해 시험과 분석을 맡았습니다.</p>
           <dl class="lab-dl">
-            <div><dt>확인한 범위</dt><dd>동일 호스트 Docker 브리지의 대칭 5 Mbps 가상 경로에서 단일·이중 MPTCP와 장애 전환(E00–E07) 및 합성 프레임 지연(V01–V07)을 비교했습니다.</dd></div>
-            <div><dt>한계와 다음 단계</dt><dd>계측 시간창과 송신 큐·전송률 제어 설정이 섞여 분리 검증이 필요합니다. 실제 HaLow 무선 장비와 실영상 시험은 아직 진행 전입니다.</dd></div>
+            <div><dt>확인한 내용</dt><dd>MPTCP로 단일 경로와 두 경로의 전송을 비교했습니다. 합성 프레임으로 지연과 경로 장애 대응을 살폈습니다.</dd></div>
+            <div><dt>다음 시험</dt><dd>송신 조건에 따른 영향을 분리한 뒤 실제 HaLow 장비와 영상으로 장거리 전송을 확인해야 합니다.</dd></div>
           </dl>
         </article>
 
         <article class="lab-card" id="lab-benchmark">
           <div class="lab-card-head">
             <p class="mono-label">Agent experiment · 2026.10.08</p>
-            <span class="status-chip">정식 비교 중단 · 별도 실험</span>
+            <span class="status-chip">첫 비교 종료</span>
           </div>
           <h3>AI 에이전트 개발 비교</h3>
-          <p>같은 <a class="text-link" data-project="meter" href="#project-meter">Desk Meter ↗</a> 요구사항으로 AI 모델별 구현 품질과 비용을 비교하는 별도 실험입니다. 제품 실물 개발(Orca 역할 협업)과는 다른 cohort입니다.</p>
+          <p>같은 <a class="text-link" data-project="meter" href="#project-meter">Desk Meter ↗</a> 요구사항을 모델마다 주고 구현 결과와 비용을 비교했습니다. 제품 개발 중 여러 AI가 역할을 나눠 협업한 작업은 집계에서 제외했습니다.</p>
           <div class="progress-wrap">
             <label for="benchmark-progress"><span>독립 실험 묶음 종료</span><span>5 / 15</span></label>
             <progress id="benchmark-progress" value="5" max="15"></progress>
-            <p class="progress-caption">계획한 독립 series 기준이며 제품 완성률·합격률이 아닙니다.</p>
+            <p class="progress-caption">계획한 15묶음 중 5묶음을 마쳤습니다. 제품 평가 기준을 모두 충족한 묶음은 없었습니다.</p>
           </div>
           <details class="disclosure">
             <summary>실행 횟수와 측정 한계</summary>
             <div class="disclosure-content">
-              <p>모델 5개의 최초 실행 5회와 후속 수정 12회를 합쳐 총 17회 실행했습니다. 후속 수정은 독립 반복 수에 넣지 않았습니다.</p>
-              <p>토큰 사용량은 17회 중 16회만 계측됐고, 전체 제품 평가 기준을 통과한 묶음은 없습니다(<code>product_pass=false</code>). 남은 10묶음 미완료로 순위는 매기지 않았습니다.</p>
+              <p>모델 5개의 최초 실행 5회와 후속 수정 12회로 총 17회 실행했습니다. 후속 수정은 독립 반복으로 세지 않았습니다.</p>
+              <p>토큰 사용량은 17회 중 16회만 측정했습니다. 남은 10묶음과 독립 반복 결과가 필요해 순위는 매기지 않았습니다.</p>
             </div>
           </details>
         </article>
@@ -334,10 +310,10 @@
             <span class="status-chip">기획 · 실물 시험 전</span>
           </div>
           <h3 id="idea-lidar">2D LiDAR 팬 캘리브레이터</h3>
-          <p><a class="text-link" data-project="veda" href="#project-veda">VEDA 팀 과제 ↗</a>에서 센서 위치가 바뀔 때 매칭 반복성이 부족했습니다. 2D LiDAR를 단축으로 회전시켜 점군을 만들고 표적 기반으로 재도전할 계획입니다.</p>
+          <p><a class="text-link" data-project="veda" href="#project-veda">VEDA 팀 프로젝트 ↗</a>에서 센서 위치가 바뀌면 보정값이 흔들렸습니다. 이번에는 2D LiDAR를 한 축으로 돌려 점군을 만들고, 표적으로 보정한 뒤 다른 기준으로 오차를 확인할 계획입니다.</p>
           <dl class="lab-dl">
-            <div><dt>준비된 내용</dt><dd>기존 코드 감사, 보유 장비(Pi 4, STM32F103, 스테퍼, MT6701 엔코더) 검토와 M0 검증 계획을 정리했습니다.</dd></div>
-            <div><dt>다음 단계</dt><dd>D800 스캐너 확보 후 출력축 각도 반복성과 독립 기준 오차를 측정할 계획입니다.</dd></div>
+            <div><dt>현재 단계</dt><dd>기존 코드와 장비 구성을 검토하고 시험 계획을 정리했습니다.</dd></div>
+            <div><dt>다음 시험</dt><dd>스캐너를 확보한 뒤 회전축이 반복해서 같은 각도에 멈추는지 측정하려고 합니다.</dd></div>
           </dl>
         </article>
       </div>
@@ -348,10 +324,10 @@
             <tr><th>항목</th><th>기준일</th><th>구분</th><th>현재 상태 및 한계</th></tr>
           </thead>
           <tbody>
-            <tr><td>어셈블리 드론</td><td>2026.12.04</td><td>AI 수행 · L5 가상 검증</td><td>SBL-16in G1–G6 가상 검증 완료, L6 벤치 BOM 확정. 실물 비행 미실행.</td></tr>
-            <tr><td>멀티 HaLow 병렬 영상 전송</td><td>2026.12.18</td><td>AI 수행 · 가상 경로</td><td>Docker MPTCP·합성 프레임 시험 완료. 실물 RF·실영상 미검증.</td></tr>
-            <tr><td>AI 에이전트 개발 비교</td><td>2026.10.08</td><td>별도 실험 cohort</td><td>5/15 묶음(17회) 종료, 토큰 16/17 계측, 전체 제품 미통과·순위 미산출.</td></tr>
-            <tr><td>2D LiDAR 팬 캘리브레이터</td><td>2026.09.10</td><td>기획 단계</td><td>기존 코드 감사·M0 계획 완료. 실물 시험 전.</td></tr>
+          <tr><td>어셈블리 드론</td><td>2026.12.04</td><td>가상 비행</td><td>16인치 모듈의 자세 회복 조건을 검토했습니다. 실물 제작과 비행 전입니다.</td></tr>
+          <tr><td>멀티 HaLow</td><td>2026.12.18</td><td>가상 전송</td><td>MPTCP와 합성 프레임을 시험했습니다. 실제 장비와 영상 시험이 남았습니다.</td></tr>
+          <tr><td>AI 에이전트 비교</td><td>2026.10.08</td><td>개발 실험</td><td>총 15묶음 중 5묶음을 마쳤습니다. 아직 순위를 매기지 않았습니다.</td></tr>
+          <tr><td>2D LiDAR 보정</td><td>2026.09.10</td><td>기획</td><td>회전축의 각도 반복성과 오차를 검증할 계획입니다.</td></tr>
           </tbody>
         </table>
       </div>
@@ -411,7 +387,7 @@
         <article class="award-card">
           <p class="award-date">2019.10.25</p>
           <h3>3위 · 기획관리참모부장상</h3>
-          <p>꼬꼬 MK1 · 제21회 한국지능로봇 경진대회</p>
+          <p>꼬꼬 MK1 · 제21회 한국지능로봇 경진대회<br>출품명 ‘치킨나라피자공주’</p>
           <p class="award-org">대한민국 육군 수여 · 팀 수상</p>
         </article>
       </div>
@@ -433,19 +409,19 @@
           <p class="mono-label">Ideas, dated</p>
           <h2 id="ideas-title">불편함에서 시작한 아이디어</h2>
         </div>
-        <p>개인 구상과 팀 제안 · 2019–2026 · 구현 실적이 아닌 메모 단계입니다.</p>
+        <p>개인 구상과 팀 제안 · 2019–2026</p>
       </div>
       <div class="ideas-grid">
         <article class="idea-card">
           <p class="mono-label">2026 · 개인 탐색</p>
           <h3>스마트 글래스로 넓히는 화면</h3>
-          <p><strong>출발점</strong> · 제한된 작업 공간에서도 큰 화면처럼 코드를 보고 싶다는 생각에서 자료를 찾고 있습니다. 별도로 현장(ATAK·소방) 연동 가능성도 가설로 메모했습니다.</p>
+          <p>좁은 책상에서도 코드를 넓게 펼쳐 보고 싶어 스마트 글래스를 작업용 화면으로 쓸 방법을 살펴보고 있습니다. 소방 현장의 정보를 눈앞에 띄우는 용도도 생각했습니다.</p>
           <p class="idea-tags">AR/XR · 웨어러블 · ATAK</p>
         </article>
         <article class="idea-card">
           <p class="mono-label">2026 · 팀 제안 자료</p>
           <h3>기존 CCTV의 무선 확장</h3>
-          <p><strong>출발점</strong> · 배치가 자주 바뀌는 현장에서 배선과 전송량을 줄일 방법을 팀 제안서에서 탐색했습니다. Wi-Fi HaLow와 엣지 압축, 관심 영역 전송 구상이며 검증 전입니다.</p>
+          <p>배치가 자주 바뀌는 현장에서 카메라를 옮길 때마다 배선을 다시 하는 수고를 줄이고 싶었습니다. 팀 제안서에서 Wi-Fi HaLow와 영상 압축을 이용해 관심 영역을 전송하는 방식을 검토했습니다.</p>
           <p class="idea-tags">Wi-Fi HaLow · ROI · VSR</p>
         </article>
       </div>
@@ -498,8 +474,8 @@
       <div class="contact-grid">
         <div>
           <h3>임베디드 SW 채용,<br>기술 대화, 그리고 커피챗</h3>
-          <p>비디오 코덱 개발과 Linux·로봇·센서 연동 경험을 이어 갈 임베디드 SW 직무를 찾고 있습니다. 전장·모빌리티 제어, 로보틱스, 영상·네트워크 장비처럼 소프트웨어가 실제 하드웨어를 움직이는 분야에 관심이 있습니다.</p>
-          <p>비슷한 문제를 풀고 계시거나 편하게 이야기를 나누고 싶다면 이메일로 연락해 주세요.</p>
+          <p>C/C++로 실제 장치를 움직이고 영상 처리 결과를 검증하는 임베디드 SW 직무를 찾고 있습니다. 로봇과 모빌리티 제어, 영상·네트워크 장비에 관심이 있습니다.</p>
+          <p>프로젝트에 관해 궁금한 점이나 함께 풀고 싶은 문제가 있다면 편하게 연락해 주세요.</p>
         </div>
         <div>
           <a class="contact-link" href="mailto:lkj000619@gmail.com?subject=%ED%8F%AC%ED%8A%B8%ED%8F%B4%EB%A6%AC%EC%98%A4%20%EB%AC%B8%EC%9D%98">
@@ -543,6 +519,6 @@
     </div>
   </dialog>
 
-  <script src="./app.js?v=62430e3566bc" defer></script>
+  <script src="./app.js?v=63c2f5e29882" defer></script>
 </body>
 </html>
